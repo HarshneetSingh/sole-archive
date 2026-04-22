@@ -1,31 +1,74 @@
-<!doctype html>
-<html>
-  <head>
-    <title>LA TV Shows | Home</title>
-    <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
-    <link rel="stylesheet" href="style.css" />
-    <script type="text/javascript" src="scripts.js"></script>
-  </head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SOLE ARCHIVE — Sneaker Catalog</title>
+  <meta name="referrer" content="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
 
-  <body>
-    <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
-    </header>
-    <div id="card-container"></div>
-    <div class="card" style="display: none">
-      <div class="card-content">
-        <h2>TV Show Title</h2>
-        <img src="" alt="TV Show Poster" />
-        <ul>
-          <li>Bullet Point 1</li>
-          <li>Bullet Point 2</li>
-          <li>Bullet Point 3</li>
-        </ul>
+  <header>
+    <div class="header-inner">
+      <div class="logo">SOLE<span>ARCHIVE</span></div>
+      <p class="tagline">A catalog of iconic sneakers that changed culture.</p>
+    </div>
+    <div class="header-stripe"></div>
+  </header>
+
+  <main>
+    <!-- search + filters -->
+    <section class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search by name, brand, or colorway..." />
       </div>
+
+      <div class="filter-sort-row">
+        <div class="filter-group">
+          <label>BRAND</label>
+          <div class="btn-group" id="brandFilters">
+            <button class="filter-btn active" data-brand="All">All</button>
+            <button class="filter-btn" data-brand="Nike">Nike</button>
+            <button class="filter-btn" data-brand="Jordan">Jordan</button>
+            <button class="filter-btn" data-brand="Adidas">Adidas</button>
+            <button class="filter-btn" data-brand="New Balance">New Balance</button>
+            <button class="filter-btn" data-brand="Converse">Converse</button>
+            <button class="filter-btn" data-brand="Vans">Vans</button>
+            <button class="filter-btn" data-brand="Puma">Puma</button>
+          </div>
+        </div>
+
+        <div class="sort-group">
+          <label for="sortSelect">SORT BY</label>
+          <select id="sortSelect">
+            <option value="default">Default</option>
+            <option value="year-asc">Year: Oldest First</option>
+            <option value="year-desc">Year: Newest First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A &rarr; Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-count" id="resultsCount">Showing all sneakers</div>
+    </section>
+
+    <!-- sneaker cards go here -->
+    <section class="catalog" id="catalog"></section>
+
+    <div class="no-results" id="noResults" style="display:none;">
+      <p>No sneakers found. Try a different search or filter.</p>
     </div>
-    <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
-    </div>
-  </body>
+  </main>
+
+  <footer>
+    <p>SOLE ARCHIVE &copy; 2026 &mdash; Built for Snap Engineering Academy</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
 </html>
